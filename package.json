@@ -1,0 +1,19 @@
+{
+  "name": "pena-react",
+  "description": "Пена. Самоиграющий звуковой плакат",
+  "version": "7.0.1",
+  "private": true,
+  "scripts": {
+    "build": "node java/build.mjs",
+    "test": "node --test java/tests/music.test.mjs",
+    "portable": "node java/portable.mjs"
+  },
+  "dependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.0"
+  },
+  "type": "module"
+}

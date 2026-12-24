@@ -1,0 +1,565 @@
+/* Слушатель видит один пузырь и четыре предмета на воде. */
+#listening {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  animation: surface 0.55s ease-out;
+}
+@keyframes surface {
+  from {
+    opacity: 0.42;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.studio-enter {
+  z-index: 7;
+  position: absolute;
+  right: clamp(14px, 3.2vmin, 46px);
+  top: clamp(13px, 3.2vmin, 46px);
+  width: 46px;
+  height: 46px;
+  color: #204c67;
+  border-radius: 50%;
+  border: 1px solid #ffffffbe;
+  box-shadow:
+    inset 1px 3px 4px #fff9,
+    inset -2px -3px 5px #83a2c140,
+    0 3px 8px #46688d2b;
+  background: linear-gradient(135deg, #fff9, #e0f6ff70);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+.studio-enter svg {
+  width: 48%;
+  height: 48%;
+}
+.studio-enter:hover {
+  background: #fff9;
+  transform: scale(1.05);
+}
+.studio-enter:active {
+  transform: scale(0.91);
+}
+@media (max-width: 520px), (max-height: 490px) {
+  .studio-enter {
+    width: 40px;
+    height: 40px;
+    top: 11px;
+    right: 13px;
+  }
+}
+.toolbelt #studio-button {
+  background: #ebf9ff9c;
+  box-shadow: 0 2px 6px #39567319;
+}
+@media (max-width: 370px) {
+  .toolbelt button {
+    width: 11.2vw;
+    height: 11.2vw;
+  }
+  .toolbelt button + button {
+    margin-left: 0;
+  }
+}
+@media (min-width: 601px) and (max-width: 760px) {
+  .toolbelt {
+    top: 6px;
+    left: 2%;
+    right: 2%;
+  }
+  .toolbelt button {
+    width: 40px;
+    height: 40px;
+  }
+  .toolbelt button + button {
+    margin-left: 1px;
+  }
+}
+
+#listening .toy .body {
+  animation-duration: 6.8s;
+}
+#listening .star {
+  --turn: -19deg;
+  --delay: -5s;
+  --lift: 10px;
+}
+#listening .flower {
+  --turn: 10deg;
+  --delay: -1s;
+  --lift: 9px;
+}
+#listening .pearl {
+  --delay: -3s;
+  --lift: 9px;
+  --saturation: 0.92;
+}
+#listening .soap {
+  --turn: -8deg;
+  --lift: 6px;
+}
+#listening .toy.hit .sprite {
+  transform: rotate(var(--turn)) scale(1.034);
+  filter: brightness(1.1) saturate(1.04);
+}
+#listening .toy:active .sprite {
+  transform: rotate(var(--turn)) scale(0.95);
+}
+
+/* Свет и тени на прозрачной плёнке. Каждый слой отмеряется
+   в долях диаметра, и пропорции сохраняются на узком экране. */
+#listening #play-button.lagoon,
+.air {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  z-index: 3;
+}
+#listening #play-button.lagoon {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.lagoon *,
+.air,
+.air * {
+  pointer-events: none;
+}
+.tide,
+.lens,
+.swell,
+.waterfront,
+.air span,
+.confetti,
+.remember {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+.tide {
+  animation: float-lagoon 8s ease-in-out infinite alternate;
+}
+@keyframes float-lagoon {
+  from {
+    transform: translateY(0.8%);
+  }
+  to {
+    transform: translateY(-1.3%);
+  }
+}
+.lens {
+  border-radius: 50%;
+  overflow: hidden;
+  -webkit-mask-image: radial-gradient(circle, #000 69%, #0000 71%);
+  background:
+    radial-gradient(ellipse at 63% 78%, #c2fffc64 0%, transparent 50%),
+    radial-gradient(ellipse at 30% 23%, #fbfcffd4 0%, #d1effb70 38%, #eacbed66 76%, #e8ffffba 95%);
+  box-shadow:
+    inset 0 0 3vmin #fff,
+    inset 0 -3vmin 5vmin #b5c5fc76;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.tide:before {
+  content: '';
+  position: absolute;
+  left: 2.5%;
+  top: 2%;
+  width: 95%;
+  height: 95%;
+  box-shadow:
+    1.9vmin 3.4vmin 3.3vmin #38567651,
+    0 1vmin 3vmin #4886b32c;
+  border-radius: 50%;
+}
+#listening #play-button .skin {
+  position: absolute;
+  display: block;
+  width: 126.7%;
+  height: 126.7%;
+  left: -11.1%;
+  top: -15%;
+  opacity: 0.96;
+  z-index: 2;
+  filter: drop-shadow(0.15vmin 0.55vmin 0.24vmin #4a678635) saturate(1.13);
+}
+.tide .gleam {
+  top: 15.5%;
+  left: 14%;
+  width: 14%;
+  height: 14%;
+  z-index: 3;
+}
+.swell {
+  transform-origin: center 63%;
+  will-change: transform;
+}
+.shallows {
+  position: absolute;
+  left: -9%;
+  width: 118%;
+  top: 57%;
+  height: 50%;
+  border-radius: 50% 50% 0 0 / 15% 15% 0 0;
+  background: linear-gradient(185deg, #fcffffc8 2%, #9ee3edb3 10%, #70bad477 30%, #e4fffd99 85%);
+  box-shadow: 0 -1px 3px #8fced480;
+  border-top: 1.4px solid white;
+}
+.ripple-shadow {
+  position: absolute;
+  width: 69%;
+  height: 14%;
+  left: 15.5%;
+  top: 56%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse,
+    #53868e4d 3%,
+    #6290a250 43%,
+    #83c8d64f 54%,
+    #edfffdf7 62%,
+    #8fd4e555 67%,
+    #ddffff77 71%,
+    transparent 74%
+  );
+}
+.swimmer {
+  display: block;
+  position: absolute;
+  top: 11.2%;
+  left: 16.55%;
+  width: 65%;
+  height: 65%;
+  transform-origin: 50% 80%;
+  animation: buoy 5.2s ease-in-out infinite alternate;
+  filter: drop-shadow(0 0.75vmin 0.65vmin #45819643) saturate(1.11) contrast(1.11);
+}
+.swimmer .sprite {
+  width: 100%;
+  height: 100%;
+}
+@keyframes buoy {
+  from {
+    transform: rotate(-5deg) translateY(1%);
+  }
+  to {
+    transform: rotate(2deg) translateY(-2.2%);
+  }
+}
+.waterline {
+  animation: wash 5.2s ease-in-out infinite alternate;
+  transform-origin: center 62%;
+}
+@keyframes wash {
+  from {
+    transform: rotate(-1.8deg) translateX(-3%);
+  }
+  to {
+    transform: rotate(2.4deg) translateX(4%);
+  }
+}
+.confetti i {
+  display: block;
+  position: absolute;
+  background: linear-gradient(120deg, #fff, #fff1bc 33%, #ffb5eb 58%, #92ebff 82%);
+  clip-path: polygon(
+    50% 0,
+    64% 33%,
+    100% 37%,
+    73% 61%,
+    81% 99%,
+    50% 80%,
+    19% 99%,
+    27% 61%,
+    0 37%,
+    36% 33%
+  );
+  animation: flash 3.3s ease-in-out infinite alternate;
+}
+.confetti i:nth-child(2n) {
+  background: linear-gradient(120deg, #e3ffff, #a4faf6 47%, #efd3ff 78%);
+}
+@keyframes flash {
+  from {
+    opacity: 0.51;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.confetti {
+  filter: drop-shadow(0 0.1vmin 0.16vmin #6960aa4d);
+}
+.remember {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  top: 74%;
+  height: 8%;
+}
+.remember i {
+  border-radius: 50%;
+  margin: 0 1%;
+  width: 4.7%;
+  height: 59%;
+  background: radial-gradient(
+    ellipse at 26% 25%,
+    #fff 10%,
+    #e6f9ff 22%,
+    #8dddee 49%,
+    #26b7ce 72%,
+    white 94%
+  );
+  box-shadow:
+    inset 0 0 1px white,
+    0 1px 2px #4e829d6b,
+    0 0 4px white;
+  border: 1px solid #fff;
+  opacity: 0;
+  transform: translateY(-120%) scale(0.48);
+  transition:
+    opacity 0.32s,
+    transform 0.52s ease-out;
+}
+.remember i.lit {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* На первом экране треугольник растворяется после старта. */
+.cue {
+  position: absolute;
+  top: 78.5%;
+  left: 50%;
+  width: 15.5%;
+  height: 15.5%;
+  min-width: 42px;
+  min-height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid #fffe;
+  transform: translate(-50%, -50%);
+  z-index: 4;
+  color: #20607d;
+  background: linear-gradient(145deg, #fff, #e7fbffb3 53%, #d4f7ffba);
+  box-shadow:
+    inset 0 2px 4px #fff,
+    inset 0 -0.5vmin 0.75vmin #5b99bf4a,
+    0 0.45vmin 0.9vmin #24609d55,
+    0 0 1vmin #ffffff9e;
+  transition:
+    opacity 0.38s,
+    transform 0.4s;
+}
+.cue svg {
+  width: 46%;
+  height: 46%;
+}
+#listening .lagoon:hover .cue {
+  transform: translate(-50%, -50%) scale(1.055);
+}
+#listening .lagoon:active .cue {
+  transform: translate(-50%, -50%) scale(0.94);
+}
+#listening .lagoon[aria-pressed='true']:not(.reveal):not(.silent) .cue {
+  transform: translate(-50%, -44%) scale(0.79);
+  opacity: 0;
+}
+.keys-used #listening .lagoon:focus .cue {
+  opacity: 1 !important;
+}
+#listening .lagoon.reveal .cue {
+  opacity: 0.85;
+}
+.echo-wave {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  opacity: 0;
+  border: 1.6px solid #fff;
+  box-shadow:
+    0 2px 2px #25607b3f,
+    inset 0 -1px 3px #ffffffa1;
+}
+.playing .echo-wave {
+  animation: spread calc(var(--wave-time) * 2) ease-out infinite;
+}
+.playing .echo-wave.delay {
+  animation-delay: calc(var(--wave-time) * -1);
+}
+@keyframes spread {
+  0% {
+    transform: scale(0.99);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.77;
+  }
+  100% {
+    transform: scale(1.52);
+    opacity: 0;
+  }
+}
+
+#listening .air {
+  z-index: 4;
+}
+.air span i {
+  position: absolute;
+  animation: little-air 3s ease-out forwards;
+}
+@keyframes little-air {
+  0% {
+    transform: translate(0, 0) scale(0.25);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.98;
+  }
+  80% {
+    opacity: 0.87;
+  }
+  100% {
+    transform: translate(var(--across), -375%) scale(0.96);
+    opacity: 0;
+  }
+}
+.air .satellite {
+  position: absolute;
+  animation: drift 6s ease-in-out infinite alternate;
+  opacity: 0.94;
+}
+.air .satellite:nth-of-type(1) {
+  top: 12%;
+  left: 8%;
+  width: 13%;
+  height: 13%;
+  animation-delay: -0.8s;
+}
+.air .satellite:nth-of-type(2) {
+  top: 88%;
+  left: 85%;
+  width: 10%;
+  height: 10%;
+  animation-delay: -4s;
+}
+.air .satellite:nth-of-type(3) {
+  top: 78%;
+  left: 96%;
+  width: 5.7%;
+  height: 5.7%;
+  animation-delay: -1.6s;
+}
+.air .satellite:nth-of-type(4) {
+  top: 96%;
+  left: 78%;
+  width: 4.4%;
+  height: 4.4%;
+  animation-delay: -2.3s;
+}
+/* Пять бликов отвечают пяти нотам. Для обратной фразы меняется порядок. */
+#star-pad .chimes {
+  position: absolute;
+  top: -2%;
+  left: 1%;
+  right: 1%;
+  bottom: 2%;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 3px #8f709473) drop-shadow(0 0 5px #fff9c9);
+}
+#star-pad .chimes i {
+  position: absolute;
+  width: 14%;
+  height: 16%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle at center, white 30%, #fffbd4 67%, white);
+  clip-path: polygon(50% 0, 60% 38%, 100% 50%, 61% 60%, 50% 100%, 38% 60%, 0 50%, 39% 39%);
+  animation: chime-light 0.6s ease-out both;
+}
+@keyframes chime-light {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 0) scale(0.25);
+  }
+  18% {
+    opacity: 1;
+    transform: translate(-50%, -60%) scale(1.22);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -150%) scale(0.45);
+  }
+}
+#flower-pad[aria-pressed='true'] .sprite {
+  transform: rotate(var(--turn)) scale(0.9);
+  filter: saturate(0.83) hue-rotate(-14deg) brightness(1.08);
+}
+.foam-ring,
+.foam-ring::before,
+.foam-ring::after {
+  border-radius: 50%;
+  position: absolute;
+  top: 3%;
+  left: 3%;
+  right: 3%;
+  bottom: 3%;
+  pointer-events: none;
+}
+.foam-ring {
+  box-shadow:
+    inset 0 0 16px #faecffac,
+    0 0 15px #fff9;
+}
+.foam-ring::before,
+.foam-ring::after {
+  content: '';
+  border: 2px solid #fff9;
+  box-shadow:
+    inset 0 3px 6px #ffffff57,
+    0 2px 6px #8357944a;
+  animation: foam-spread calc(var(--wave-time) * 0.5) ease-out infinite both;
+}
+.foam-ring::after {
+  animation-delay: calc(var(--wave-time) * 0.18);
+  border-color: #fff3ffb0;
+}
+@keyframes foam-spread {
+  0% {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+  17% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #listening,
+  #listening *,
+  #listening *::before,
+  #listening *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .air .satellite {
+    transform: translate(-50%, -50%);
+  }
+}
